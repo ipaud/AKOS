@@ -73,6 +73,19 @@ class ExternalRuleRootCase(unittest.TestCase):
         self.assertEqual(result.status, "error")
         self.assertTrue(any("duplicate rule id SECRET_IN_SOURCE" in m for m in self.discovery_errors(result)))
 
+    def test_invalid_registry_still_reserves_its_id(self):
+        root = self.copy_root()
+        second = self.tmp / "second"
+        shutil.copytree(root, second)
+        (second / "rule-root.yaml").write_text((second / "rule-root.yaml").read_text().replace("demo-root", "demo-two"))
+        bad = root / "rules" / "demo" / "xr-marker.yaml"
+        bad.write_text(bad.read_text().replace("level: A", "level: Z"))
+        result = self.scan(root, second)
+        messages = self.discovery_errors(result)
+        self.assertTrue(any("unparseable/invalid" in m for m in messages))
+        self.assertTrue(any("duplicate rule id XR_MARKER" in m for m in messages))
+        self.assertNotIn("XR_MARKER", [f["rule_id"] for f in result.findings])
+
     def test_rule_id_without_the_root_prefix_is_rejected(self):
         root = self.copy_root()
         reg = root / "rules" / "demo" / "xr-marker.yaml"
