@@ -295,11 +295,16 @@ def discover_rules(domain_filter=None, rule_filter=None, target_filter=None, err
     for yaml_path, rel, root in _registry_paths(roots):
         try:
             data = yaml_subset.load(yaml_path)
+            claimed = data.get("id") if isinstance(data, dict) else None
+            if isinstance(claimed, str) and claimed in seen:
+                raise ValueError(f"duplicate rule id {claimed}")
+            if isinstance(claimed, str):
+                # Reserved even if this registry is invalid, so a later root
+                # cannot slip in under the id of a core rule that failed to load.
+                seen.add(claimed)
             require_valid_rule_registry(data, source=yaml_path)
             rule = Rule(yaml_path, data, base=root.path if root else AKOS_HOME)
             problem = _external_rule_problem(rule, root) if root else None
-            if problem is None and rule.id in seen:
-                problem = f"duplicate rule id {rule.id}"
             if problem:
                 raise ValueError(problem)
         except (yaml_subset.YamlSubsetError, RuleContractError, KeyError, ValueError, TypeError) as e:
@@ -314,7 +319,6 @@ def discover_rules(domain_filter=None, rule_filter=None, target_filter=None, err
                 raise RegistryError(f"{rel}: {msg}") from e
             errors.append(err)
             continue
-        seen.add(rule.id)
         if rule_filter and rule.id not in rule_filter:
             continue
         if domain_filter and rule.domain not in domain_filter:
