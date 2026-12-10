@@ -226,6 +226,10 @@ Before dispatching any lens, run:
 akos rules run <project-dir> --profile "<active profile>" --format json
 ```
 
+If the user names an extension rule root they trust (for example a design kit),
+add `--rules-root <path>` to the same command. Its findings merge like core
+findings; never add a root the user did not name.
+
 Ten executable detectors cover checks the lenses would otherwise perform by
 reading: hardcoded secrets (`SECRET_IN_SOURCE`), `service_role` reachable from
 client code (`SERVICE_ROLE_IN_CLIENT`), Supabase tables created without RLS

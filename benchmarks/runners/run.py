@@ -10,6 +10,7 @@ Usage:
     python3 benchmarks/runners/run.py [run] [--case ID ...] [--domain D ...]
                                       [--provider NAME] [--format text|json]
     python3 benchmarks/runners/run.py list
+    ... [--root BENCH_DIR] [--rules-root PATH ...]   # an external corpus + rules root
 
 No silent caps: every case in manifest.yaml runs unless explicitly filtered
 out, and the summary states exactly how many cases were skipped and why.
@@ -35,6 +36,7 @@ import runner as rules_runner  # noqa: E402  (rules/runner.py)
 from cli_args import UsageArgumentParser  # noqa: E402
 
 BENCH_HOME = AKOS_HOME / "benchmarks"
+RULE_ROOTS: tuple = ()  # external rule roots from --rules-root, set by main()
 LINE_TOLERANCE = 3
 
 # Non-detectable placeholders live in the versioned fixtures; the harness swaps
@@ -108,7 +110,8 @@ def load_case(case_entry: dict) -> tuple[dict, Path]:
 
 def run_deterministic_case(expected: dict, case_dir: Path) -> dict:
     rule_ids = expected.get("rules_under_test", [])
-    rules = rules_runner.discover_rules(rule_filter=set(rule_ids) if rule_ids else None)
+    rules = rules_runner.discover_rules(rule_filter=set(rule_ids) if rule_ids else None,
+                                        roots=RULE_ROOTS)
 
     must_detect = expected.get("must_detect", [])
     must_not_detect = expected.get("must_not_detect", [])
@@ -293,10 +296,22 @@ def main(argv=None) -> int:
     ap.add_argument("--domain", action="append", help="Only cases in this domain (repeatable)")
     ap.add_argument("--provider", default="mock", help="Level C provider (default: mock)")
     ap.add_argument("--format", choices=["text", "json"], default="text")
+    ap.add_argument("--root", help="Benchmarks directory to run instead of AKOS's own")
+    ap.add_argument("--rules-root", action="append", default=[], metavar="PATH",
+                    help="External rule root the cases test (repeatable; runs its detectors)")
     args = ap.parse_args(argv)
 
+    global BENCH_HOME, RULE_ROOTS
+    if args.root:
+        BENCH_HOME = Path(args.root).expanduser().resolve()
+    try:
+        RULE_ROOTS = tuple(rules_runner.load_rule_root(r) for r in args.rules_root)
+    except rules_runner.RuleRootError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+
     if not (BENCH_HOME / "manifest.yaml").exists():
-        print("error: benchmarks/manifest.yaml not found", file=sys.stderr)
+        print(f"error: {BENCH_HOME / 'manifest.yaml'} not found", file=sys.stderr)
         return 1
 
     manifest = load_manifest()

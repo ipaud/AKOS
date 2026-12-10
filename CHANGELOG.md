@@ -3,6 +3,18 @@
 All notable changes to AKOS are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follows semver.
 
+## [Unreleased]
+
+### Added
+
+- **External rule roots.** `akos rules run --rules-root PATH` and `akos benchmark run --root DIR
+  --rules-root PATH` load an extension's rules and benchmark corpus through the core runner, so
+  suppression, profile severity, exit codes and review intake stay single. Roots are opt-in per
+  invocation, need a `rule-root.yaml` with an id prefix, and fail closed on duplicate ids,
+  out-of-root detectors or a contract mismatch. `akos rules contract` exposes the contract for
+  feature detection. See `docs/contracts/external-rule-root.md` and the first ADR,
+  `docs/adr/0001-external-rule-roots.md`.
+
 ## [1.20.0] — 2026-11-05
 
 ### Changed
