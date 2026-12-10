@@ -9,8 +9,9 @@ Last reviewed: 2026-11-05.
 
 ## Now
 
-Empty. The game and embedded packs, their agent and their workflow went stable on
-2026-11-05, each with its own evidence from real audits. See `CHANGELOG.md`.
+- **External rule roots** (branch `feat/external-rule-roots`, unreleased). Lets optional
+  extensions run their detectors through the core runner. The first consumer is a design kit;
+  release once it has run against a real project. ADR 0001.
 
 ## Next
 

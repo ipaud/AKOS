@@ -1,0 +1,16 @@
+id: XR_MARKER
+title: Demo external rule that flags an XR-MARK token
+domain: demo
+level: A
+severity:
+  default: LOW
+confidence: Certain
+related_packs: []
+detector: rules/demo/xr-marker.py
+applies_to:
+  glob: ["**/*.txt"]
+  target: project-source
+recommendation: Remove the XR-MARK token.
+references: []
+version: 1
+status: stable

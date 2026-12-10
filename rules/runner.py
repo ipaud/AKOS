@@ -11,7 +11,8 @@ Usage:
                             [--target project-source|akos-packs|all]
                             [--profile NAME] [--max-files N]
                             [--max-file-bytes N] [--max-total-bytes N]
-                            [--format text|json]
+                            [--format text|json] [--rules-root PATH ...]
+                            [--contract]
 
 Fail-closed. Findings and operational errors are separate results: a detector
 or a registry that cannot run is an ExecutionError, never a finding, and never
@@ -185,8 +186,69 @@ def _is_blocking(finding: dict) -> bool:
     return finding.get("severity") == "CRITICAL" or bool(finding.get("blocking"))
 
 
+RULE_ROOT_CONTRACT = 1
+RULE_ROOT_MANIFEST = "rule-root.yaml"
+_RULE_ROOT_KEYS = {"schema_version", "name", "id_prefix", "akos_rule_contract"}
+_ROOT_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+_ID_PREFIX_RE = re.compile(r"^[A-Z][A-Z0-9]*_$")
+
+
+class RuleRootError(Exception):
+    """An external rule root that cannot be trusted to load: a usage error."""
+
+
+@dataclass(frozen=True)
+class RuleRoot:
+    """A directory outside AKOS that holds rules/<domain>/*.yaml in the same
+    v1 contract. Loaded only from an explicit --rules-root flag, because its
+    detectors are Python that runs with the scanner's privileges."""
+    path: Path
+    name: str
+    id_prefix: str
+
+
+def load_rule_root(raw: str | Path) -> RuleRoot:
+    root = Path(raw).expanduser().resolve()
+    if not root.is_dir():
+        raise RuleRootError(f"rules root is not a directory: {root}")
+    if root == AKOS_HOME:
+        raise RuleRootError("AKOS's own rules are always loaded; pass an external root")
+    manifest = root / RULE_ROOT_MANIFEST
+    if not manifest.is_file():
+        raise RuleRootError(f"{root}: missing {RULE_ROOT_MANIFEST}")
+    try:
+        data = yaml_subset.load(manifest)
+    except (OSError, yaml_subset.YamlSubsetError) as exc:
+        raise RuleRootError(f"{manifest}: unparseable: {exc}") from exc
+    if not isinstance(data, dict) or set(data) != _RULE_ROOT_KEYS:
+        raise RuleRootError(f"{manifest}: keys must be exactly {sorted(_RULE_ROOT_KEYS)}")
+    if data["schema_version"] != 1:
+        raise RuleRootError(f"{manifest}: schema_version must be 1")
+    if data["akos_rule_contract"] != RULE_ROOT_CONTRACT:
+        raise RuleRootError(
+            f"{manifest}: akos_rule_contract {data['akos_rule_contract']!r} is not "
+            f"supported (this AKOS speaks {RULE_ROOT_CONTRACT})"
+        )
+    name, prefix = data["name"], data["id_prefix"]
+    if not isinstance(name, str) or not _ROOT_NAME_RE.fullmatch(name):
+        raise RuleRootError(f"{manifest}: name must be kebab-case")
+    if not isinstance(prefix, str) or not _ID_PREFIX_RE.fullmatch(prefix):
+        raise RuleRootError(f"{manifest}: id_prefix must match ^[A-Z][A-Z0-9]*_$")
+    return RuleRoot(path=root, name=name, id_prefix=prefix)
+
+
+def _external_rule_problem(rule: Rule, root: RuleRoot) -> str | None:
+    if not rule.id.startswith(root.id_prefix):
+        return f"rule id {rule.id} lacks the root's prefix {root.id_prefix}"
+    if rule.target != "project-source":
+        return "an external rule may only target project-source"
+    if not rule.detector_path.resolve().is_relative_to(root.path):
+        return "detector resolves outside its rules root"
+    return None
+
+
 class Rule:
-    def __init__(self, yaml_path: Path, data: dict):
+    def __init__(self, yaml_path: Path, data: dict, base: Path = AKOS_HOME):
         self.yaml_path = yaml_path
         self.id = data["id"]
         self.title = data.get("title", self.id)
@@ -199,7 +261,7 @@ class Rule:
         self.applies_to = data.get("applies_to", {})
         self.target = self.applies_to.get("target", "project-source")
         self.globs = self.applies_to.get("glob", ["**/*"])
-        self.detector_path = AKOS_HOME / data["detector"]
+        self.detector_path = base / data["detector"]
         self.recommendation = data.get("recommendation", "")
         self.status = data.get("status", "stable")
         self.suppressible = data.get("suppressible", True)
@@ -210,18 +272,36 @@ class Rule:
         return self.severity_default
 
 
-def discover_rules(domain_filter=None, rule_filter=None, target_filter=None, errors=None) -> list[Rule]:
+def _registry_paths(roots: tuple[RuleRoot, ...]):
+    for yaml_path in sorted((AKOS_HOME / "rules").glob("*/*.yaml")):
+        yield yaml_path, str(yaml_path.relative_to(AKOS_HOME)), None
+    for root in roots:
+        for yaml_path in sorted((root.path / "rules").glob("*/*.yaml")):
+            yield yaml_path, f"{root.name}:{yaml_path.relative_to(root.path)}", root
+
+
+def discover_rules(domain_filter=None, rule_filter=None, target_filter=None, errors=None,
+                   roots: tuple[RuleRoot, ...] = ()) -> list[Rule]:
     """Discover stable rules. A malformed registry, or one missing required
     keys, is an operational error — recorded in `errors` if a collector is
     passed, otherwise raised (RegistryError) so a count-only caller fails
-    closed rather than quietly running fewer rules than it thinks."""
+    closed rather than quietly running fewer rules than it thinks.
+
+    `roots` adds external rule roots (see docs/contracts/external-rule-root.md).
+    An external rule that breaks the root contract, or any id seen twice, is a
+    discovery error: nothing may shadow a rule that already loaded."""
     rules = []
-    for yaml_path in sorted((AKOS_HOME / "rules").glob("*/*.yaml")):
-        rel = str(yaml_path.relative_to(AKOS_HOME))
+    seen: set[str] = set()
+    for yaml_path, rel, root in _registry_paths(roots):
         try:
             data = yaml_subset.load(yaml_path)
             require_valid_rule_registry(data, source=yaml_path)
-            rule = Rule(yaml_path, data)
+            rule = Rule(yaml_path, data, base=root.path if root else AKOS_HOME)
+            problem = _external_rule_problem(rule, root) if root else None
+            if problem is None and rule.id in seen:
+                problem = f"duplicate rule id {rule.id}"
+            if problem:
+                raise ValueError(problem)
         except (yaml_subset.YamlSubsetError, RuleContractError, KeyError, ValueError, TypeError) as e:
             rule_id = None
             if isinstance(e, KeyError):
@@ -234,6 +314,7 @@ def discover_rules(domain_filter=None, rule_filter=None, target_filter=None, err
                 raise RegistryError(f"{rel}: {msg}") from e
             errors.append(err)
             continue
+        seen.add(rule.id)
         if rule_filter and rule.id not in rule_filter:
             continue
         if domain_filter and rule.domain not in domain_filter:
@@ -573,7 +654,8 @@ def _rel_to_akos(p: Path) -> str:
 
 
 def scan(target_dir: Path, domain_filter=None, rule_filter=None, target_filter=None,
-         profile: str | None = None, limits: ScanLimits | None = None) -> ScanResult:
+         profile: str | None = None, limits: ScanLimits | None = None,
+         roots: tuple[RuleRoot, ...] = ()) -> ScanResult:
     """Full pipeline: discover → run → classify. Setup problems (a filter that
     matches nothing, an unknown rule id, or — with no filter — an empty rule
     set) are operational errors, so an incomplete run never reports clean."""
@@ -583,6 +665,7 @@ def scan(target_dir: Path, domain_filter=None, rule_filter=None, target_filter=N
         rule_filter=rule_filter,
         target_filter=target_filter,
         errors=errors,
+        roots=roots,
     )
 
     if rule_filter or domain_filter or target_filter:
@@ -699,7 +782,27 @@ def main(argv=None) -> int:
     ap.add_argument("--max-file-bytes", type=_positive_int, default=DEFAULT_MAX_FILE_BYTES)
     ap.add_argument("--max-total-bytes", type=_positive_int, default=DEFAULT_MAX_TOTAL_BYTES)
     ap.add_argument("--format", choices=["text", "json"], default="text")
+    ap.add_argument("--rules-root", action="append", default=[], metavar="PATH",
+                    help="Also load rules from this external root (repeatable). "
+                         "Runs its Python detectors: pass only roots you trust.")
+    ap.add_argument("--contract", action="store_true",
+                    help="Print the rule-root contract this AKOS speaks, as JSON, and exit")
     args = ap.parse_args(argv)
+
+    if args.contract:
+        import json
+        print(json.dumps({
+            "akos_version": (AKOS_HOME / "VERSION").read_text(encoding="utf-8").strip(),
+            "rule_contract": RULE_ROOT_CONTRACT,
+            "rule_roots": True,
+        }))
+        return 0
+
+    try:
+        roots = tuple(load_rule_root(raw) for raw in args.rules_root)
+    except RuleRootError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
 
     target_dir = Path(args.target_dir).resolve()
     if not target_dir.is_dir():
@@ -718,6 +821,7 @@ def main(argv=None) -> int:
                 max_file_bytes=args.max_file_bytes,
                 max_total_bytes=args.max_total_bytes,
             ),
+            roots=roots,
         )
     except RegistryError as e:
         # Belt-and-braces: scan() passes an errors collector, so this path is

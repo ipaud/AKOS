@@ -48,7 +48,10 @@ akos rules run <dir> [--rule ID] [--domain D] [--target project-source|akos-pack
                     [--profile NAME] [--max-files N] [--max-file-bytes N]
                     [--max-total-bytes N] [--format json]
 akos rules explain <RULE_ID>
+akos rules contract          # rule-root contract version, for extensions
 ```
+
+`akos rules run` also takes `--rules-root PATH` (repeatable) to load an extension's rules from outside AKOS through this same runner. The root needs a `rule-root.yaml` and prefixed rule ids; duplicates fail closed. Its detectors are code, so it is loaded only from the flag. Contract: [`docs/contracts/external-rule-root.md`](../docs/contracts/external-rule-root.md).
 
 Exit codes (fail-closed): `0` ran to completion with no blocking finding; `2` ran to completion with a **blocking** finding (an open CRITICAL, or a finding a rule marks `blocking`); `1` the scan was **incomplete** (bad registry, unreadable input, exceeded resource budget, unloadable detector, detector with no `run()`, malformed detector output, or internal exception) or a usage/setup error. Errors and findings are separate: a detector that cannot run is an `ExecutionError`, never a finding, and never a clean pass — if both exist, `1` wins. Read failures use phase `read`. `--format json` preserves `{status, summary, findings, errors}`.
 

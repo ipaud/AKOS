@@ -1,0 +1,9 @@
+case_id: xr-flagged
+domain: demo
+level: A
+rules_under_test: [XR_MARKER]
+must_detect:
+  - rule_id: XR_MARKER
+    path: fixture/notes.txt
+    line: 2
+must_not_detect: []
