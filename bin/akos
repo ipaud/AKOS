@@ -525,7 +525,7 @@ cmd_rules() {
     run)     "$AKOS_PYTHON" "$AKOS_HOME/rules/runner.py" "$@" ;;
     explain) cmd_rules_explain "$@" ;;
     contract) "$AKOS_PYTHON" "$AKOS_HOME/rules/runner.py" --contract ;;
-    *)       err "Usage: akos rules <list|run <dir> [--rules-root PATH]|explain <ID>|contract>"; return 1 ;;
+    *)       err "Usage: akos rules <list|run <dir> [--rules-root PATH] [--evidence FILE]|explain <ID>|contract>"; return 1 ;;
   esac
 }
 

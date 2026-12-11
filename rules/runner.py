@@ -54,6 +54,7 @@ from rule_schema import (  # noqa: E402
 )
 from secret_utils import mask_js_comments  # noqa: E402
 from _sql_utils import mask_sql_comments  # noqa: E402
+import observed  # noqa: E402
 
 DEFAULT_IGNORE_DIRS = {"node_modules", ".git", "dist", "build", "vendor", ".next", "__pycache__", ".venv"}
 DEFAULT_MAX_FILES = 10_000
@@ -80,6 +81,7 @@ class ScanResult:
     errors: list[ExecutionError] = field(default_factory=list)
     rules_discovered: int = 0
     rules_executed: int = 0
+    observed: dict | None = None  # summary of --evidence, when given
 
 
 @dataclass(frozen=True)
@@ -729,6 +731,10 @@ def print_text(result: ScanResult):
         print(f"    {f['title']}")
         if f["recommendation"]:
             print(f"    Fix: {f['recommendation']}")
+        if f.get("observed"):
+            o = f["observed"]
+            stale = " (stale: the file changed after the observation)" if o["stale"] else ""
+            print(f"    Observed by {o['source']}: {o['status']}{stale}" + (f" — {o['reason']}" if o["reason"] else ""))
 
     if result.errors:
         # Operational errors are printed separately and never phrased as a
@@ -748,6 +754,11 @@ def print_text(result: ScanResult):
           f"findings: {len(findings)}  errors: {len(result.errors)}")
     if findings:
         print(f"  {sev_summary}")
+    if result.observed:
+        o = result.observed
+        print(f"  observed ({o['source']}): attached to {o['attached']} findings, "
+              f"{o['unmatched']} entries matched no finding, {o['stale']} stale — "
+              f"annotations only; severities unchanged")
 
 
 def _result_to_json(result: ScanResult) -> dict:
@@ -758,6 +769,7 @@ def _result_to_json(result: ScanResult) -> dict:
             "rules_executed": result.rules_executed,
             "findings": len(result.findings),
             "errors": len(result.errors),
+            **({"observed": result.observed} if result.observed else {}),
         },
         "findings": result.findings,
         "errors": [asdict(e) for e in result.errors],
@@ -789,6 +801,9 @@ def main(argv=None) -> int:
     ap.add_argument("--rules-root", action="append", default=[], metavar="PATH",
                     help="Also load rules from this external root (repeatable). "
                          "Runs its Python detectors: pass only roots you trust.")
+    ap.add_argument("--evidence", metavar="FILE",
+                    help="Attach observations from this file (external evidence contract) to "
+                         "matching findings as 'observed'. Never changes severity or exit code.")
     ap.add_argument("--contract", action="store_true",
                     help="Print the rule-root contract this AKOS speaks, as JSON, and exit")
     args = ap.parse_args(argv)
@@ -799,6 +814,7 @@ def main(argv=None) -> int:
             "akos_version": (AKOS_HOME / "VERSION").read_text(encoding="utf-8").strip(),
             "rule_contract": RULE_ROOT_CONTRACT,
             "rule_roots": True,
+            "evidence_contract": observed.EVIDENCE_CONTRACT,
         }))
         return 0
 
@@ -811,6 +827,12 @@ def main(argv=None) -> int:
     target_dir = Path(args.target_dir).resolve()
     if not target_dir.is_dir():
         print(f"error: not a directory: {target_dir}", file=sys.stderr)
+        return 1
+
+    try:
+        evidence = observed.load(args.evidence) if args.evidence else None
+    except observed.EvidenceError as e:
+        print(f"error: {e}", file=sys.stderr)
         return 1
 
     try:
@@ -832,6 +854,13 @@ def main(argv=None) -> int:
         # only reached if a nested call raised. Fail closed either way.
         print(f"error: {e}", file=sys.stderr)
         return 1
+
+    if evidence is not None:
+        # Annotations only: status, severities and the exit code stay as scanned.
+        findings, summary = observed.attach(result.findings, evidence, target_dir)
+        result = ScanResult(status=result.status, findings=findings, errors=result.errors,
+                            rules_discovered=result.rules_discovered,
+                            rules_executed=result.rules_executed, observed=summary)
 
     if args.format == "json":
         import json
