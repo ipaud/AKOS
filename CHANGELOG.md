@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+## [1.21.0] — 2026-12-11
+
 ### Added
 
 - **External rule roots.** `akos rules run --rules-root PATH` and `akos benchmark run --root DIR
