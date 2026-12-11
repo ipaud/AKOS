@@ -5,14 +5,14 @@ Source of truth for *why* an item exists: `.akos/audit-2026-07-23.md` (full
 integral audit) and `CHANGELOG.md` (what already shipped). This file only
 tracks what's still open.
 
-Last reviewed: 2026-11-05.
+Last reviewed: 2026-12-11.
 
 ## Now
 
-- **External rule roots** (branch `feat/external-rule-roots`, unreleased). Lets optional
-  extensions run their detectors through the core runner. The first consumer is a design kit;
-  release once it has run against a real project. ADR 0001.
-- **External evidence** (same branch). `--evidence FILE` attaches an extension's observations to
+- **External rule roots** (1.21.0). Lets optional extensions run their detectors through the
+  core runner. The first consumer is a design kit, run against two real projects before release.
+  ADR 0001.
+- **External evidence** (1.21.0). `--evidence FILE` attaches an extension's observations to
   findings without re-scoring them, so the review can cite rendered evidence. ADR 0002.
 
 ## Next
