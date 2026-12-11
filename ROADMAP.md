@@ -12,6 +12,8 @@ Last reviewed: 2026-11-05.
 - **External rule roots** (branch `feat/external-rule-roots`, unreleased). Lets optional
   extensions run their detectors through the core runner. The first consumer is a design kit;
   release once it has run against a real project. ADR 0001.
+- **External evidence** (same branch). `--evidence FILE` attaches an extension's observations to
+  findings without re-scoring them, so the review can cite rendered evidence. ADR 0002.
 
 ## Next
 

@@ -14,6 +14,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
   out-of-root detectors or a contract mismatch. `akos rules contract` exposes the contract for
   feature detection. See `docs/contracts/external-rule-root.md` and the first ADR,
   `docs/adr/0001-external-rule-roots.md`.
+- **External evidence.** `akos rules run --evidence FILE` attaches an extension's observations
+  (`matched`, `reproduced`, `not_reproduced`, `untested`) to the findings they name, as `observed`,
+  plus a `summary.observed` count. Annotations only: severity, blocking, status and exit code are
+  unchanged, and a file outside the contract fails the run before scanning. `akos rules contract`
+  reports `evidence_contract`. See `docs/contracts/external-evidence.md` and ADR 0002.
 
 ## [1.20.0] — 2026-11-05
 
