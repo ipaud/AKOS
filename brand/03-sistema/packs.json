@@ -1,0 +1,258 @@
+[
+ {
+  "id": "product/continuous-discovery-habits",
+  "family": "personas"
+ },
+ {
+  "id": "product/escaping-the-build-trap",
+  "family": "personas"
+ },
+ {
+  "id": "product/experimentation",
+  "family": "personas"
+ },
+ {
+  "id": "product/inspired",
+  "family": "personas"
+ },
+ {
+  "id": "product/lean-startup",
+  "family": "personas"
+ },
+ {
+  "id": "ux/apple-hig",
+  "family": "personas"
+ },
+ {
+  "id": "ux/don-norman",
+  "family": "personas"
+ },
+ {
+  "id": "ux/laws-of-ux",
+  "family": "personas"
+ },
+ {
+  "id": "ux/material-design",
+  "family": "personas"
+ },
+ {
+  "id": "ux/nielsen-norman-group",
+  "family": "personas"
+ },
+ {
+  "id": "ux/refactoring-ui",
+  "family": "personas"
+ },
+ {
+  "id": "ux/steve-krug",
+  "family": "personas"
+ },
+ {
+  "id": "ux/universal-principles-of-design",
+  "family": "personas"
+ },
+ {
+  "id": "ux/wcag",
+  "family": "personas"
+ },
+ {
+  "id": "content/gov-uk-content-design",
+  "family": "personas"
+ },
+ {
+  "id": "content/ux-writing",
+  "family": "personas"
+ },
+ {
+  "id": "mobile/responsive-web",
+  "family": "personas"
+ },
+ {
+  "id": "mobile/touch-ergonomics",
+  "family": "personas"
+ },
+ {
+  "id": "frontend/css",
+  "family": "construir"
+ },
+ {
+  "id": "frontend/design-systems",
+  "family": "construir"
+ },
+ {
+  "id": "frontend/html",
+  "family": "construir"
+ },
+ {
+  "id": "frontend/react",
+  "family": "construir"
+ },
+ {
+  "id": "frontend/seo",
+  "family": "construir"
+ },
+ {
+  "id": "frontend/typescript",
+  "family": "construir"
+ },
+ {
+  "id": "backend/graphql",
+  "family": "construir"
+ },
+ {
+  "id": "backend/postgres",
+  "family": "construir"
+ },
+ {
+  "id": "backend/rest",
+  "family": "construir"
+ },
+ {
+  "id": "backend/supabase",
+  "family": "construir"
+ },
+ {
+  "id": "embedded/esp-idf",
+  "family": "construir"
+ },
+ {
+  "id": "embedded/micropython",
+  "family": "construir"
+ },
+ {
+  "id": "games/accessibility",
+  "family": "construir"
+ },
+ {
+  "id": "games/qa",
+  "family": "construir"
+ },
+ {
+  "id": "architecture/clean-architecture",
+  "family": "estructura"
+ },
+ {
+  "id": "architecture/design-patterns",
+  "family": "estructura"
+ },
+ {
+  "id": "architecture/domain-driven-design",
+  "family": "estructura"
+ },
+ {
+  "id": "architecture/martin-fowler-refactoring",
+  "family": "estructura"
+ },
+ {
+  "id": "architecture/philosophy-of-software-design",
+  "family": "estructura"
+ },
+ {
+  "id": "architecture/solid",
+  "family": "estructura"
+ },
+ {
+  "id": "architecture/twelve-factor-app",
+  "family": "estructura"
+ },
+ {
+  "id": "ai-engineering/agent-evals",
+  "family": "estructura"
+ },
+ {
+  "id": "ai-engineering/agent-foundations",
+  "family": "estructura"
+ },
+ {
+  "id": "ai-engineering/agent-security",
+  "family": "estructura"
+ },
+ {
+  "id": "ai-engineering/coding-agents",
+  "family": "estructura"
+ },
+ {
+  "id": "ai-engineering/context-engineering",
+  "family": "estructura"
+ },
+ {
+  "id": "ai-engineering/tool-design",
+  "family": "estructura"
+ },
+ {
+  "id": "security/auth",
+  "family": "proteger"
+ },
+ {
+  "id": "security/nist-ssdf",
+  "family": "proteger"
+ },
+ {
+  "id": "security/owasp-api-top-10",
+  "family": "proteger"
+ },
+ {
+  "id": "security/owasp-asvs",
+  "family": "proteger"
+ },
+ {
+  "id": "security/owasp-top-10",
+  "family": "proteger"
+ },
+ {
+  "id": "security/privacy",
+  "family": "proteger"
+ },
+ {
+  "id": "testing/playwright",
+  "family": "proteger"
+ },
+ {
+  "id": "testing/qa-checklists",
+  "family": "proteger"
+ },
+ {
+  "id": "testing/tdd",
+  "family": "proteger"
+ },
+ {
+  "id": "testing/testing-pyramid",
+  "family": "proteger"
+ },
+ {
+  "id": "devops/ci-cd",
+  "family": "operar"
+ },
+ {
+  "id": "devops/deployment",
+  "family": "operar"
+ },
+ {
+  "id": "devops/git",
+  "family": "operar"
+ },
+ {
+  "id": "devops/observability",
+  "family": "operar"
+ },
+ {
+  "id": "devops/sre",
+  "family": "operar"
+ },
+ {
+  "id": "performance/browser-rendering",
+  "family": "operar"
+ },
+ {
+  "id": "performance/core-web-vitals",
+  "family": "operar"
+ },
+ {
+  "id": "performance/network-performance",
+  "family": "operar"
+ },
+ {
+  "id": "performance/web-dev",
+  "family": "operar"
+ }
+]
