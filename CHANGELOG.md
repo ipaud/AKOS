@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Changed
+
+- **New logo.** `docs/assets/akos-logo.png` and `akos-icon.png` now draw AKOS on a board of 64
+  squares, one per knowledge pack, coloured by family.
+
 ## [1.21.0] — 2026-12-11
 
 ### Added
