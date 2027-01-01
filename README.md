@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/akos-logo.png" alt="AKOS — Knowledge Operating System for AI Agents" width="480">
+  <img src="docs/assets/akos-logo.png" alt="AKOS, next to a board of 64 coloured squares, one per knowledge pack" width="800">
 </p>
 
 # AKOS — AI Knowledge Operating System
