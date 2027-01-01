@@ -40,13 +40,13 @@ reads. The screenshots below are the companion site
 corpus, agents, and roadmap.
 
 <p align="center">
-  <img src="docs/assets/screenshot-home.png" alt="AKOS site — homepage" width="800">
-  <br><em>Homepage — corpus stats, the six-step pipeline, a real example run.</em>
+  <img src="docs/assets/screenshot-home.png" alt="AKOS site — homepage, with a board of 64 squares and the 4 packs a Supabase API uses lit up" width="800">
+  <br><em>Homepage — pick a task and see which of the 64 packs it uses.</em>
 </p>
 
 <p align="center">
-  <img src="docs/assets/screenshot-agentes.png" alt="AKOS site — the 13 reviewer agents" width="800">
-  <br><em>The 13 reviewer agents — same names as <code>agents/*.md</code> in this repo.</em>
+  <img src="docs/assets/screenshot-agentes.png" alt="AKOS site — the 14 reviewer agents" width="800">
+  <br><em>The 14 reviewer agents — same names as <code>agents/*.md</code> in this repo.</em>
 </p>
 
 ## What's in the corpus

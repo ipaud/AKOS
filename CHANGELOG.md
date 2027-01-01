@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 - **New logo.** `docs/assets/akos-logo.png` and `akos-icon.png` now draw AKOS on a board of 64
   squares, one per knowledge pack, coloured by family.
+- **README screenshots** show the redesigned site, in English, with all 14 reviewer agents.
 
 ## [1.21.0] — 2026-12-11
 
