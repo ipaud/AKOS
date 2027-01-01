@@ -205,12 +205,25 @@ For each pack selected:
 ## 5. Apply
 
 Open with one line naming the active profile and the packs you loaded, so the
-caller can tell AKOS actually ran and correct the routing if it's wrong:
+caller can tell AKOS actually ran and correct the routing if it's wrong. Each
+pack is one square, coloured by family. `akos board --line <packs>` prints
+everything after the profile:
 
 ```
-AKOS · Production · packs: backend/supabase, security/owasp-top-10,
-frontend/react, ux/wcag
+AKOS · Production · 🟧🟦🟦🟩 4/64 · ux/wcag, frontend/react, backend/supabase, security/owasp-top-10
 ```
+
+Name only packs whose files you read in this session, never ones you merely
+considered. Without the CLI, write the same line by hand and leave out the
+`4/64`:
+
+- 🟧 product, ux, content, mobile
+- 🟦 frontend, backend, embedded, games
+- 🟨 architecture, ai-engineering
+- 🟩 security, testing
+- 🟪 devops, performance
+
+A colour is a family, never a status: 🟩 does not mean "passed".
 
 Then:
 

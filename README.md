@@ -193,6 +193,14 @@ AKOS ships two skills in `skills/`, using the open agent-skills format that **bo
 akos list-skills
 ```
 
+Both skills show which packs they loaded, one square per pack, coloured by family:
+
+```
+AKOS · Production · 🟦🟦🟦🟩 4/64 · backend/postgres, backend/rest, backend/supabase, security/owasp-api-top-10
+```
+
+In a terminal, `akos board` draws the whole library, and `akos board backend/rest ux/wcag` lights only those packs.
+
 ## Use with specific tools
 
 - **Claude Code** — invoke `akos` or `akos-review`; both also fire automatically when the task matches. `akos install-project` marks the project and sets the profile.

@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 ### Added
 
 - **`brand/`**: logo files, the one-page brand rules, and the scripts that draw them.
+- **`akos board`** draws the library in the terminal, one square per pack. Name packs to light only
+  those; `--line` prints one line of emoji squares for chats.
+- Both skills now show the packs they loaded as that line, and `install.sh` ends with the logo.
 
 ### Changed
 
