@@ -17,7 +17,7 @@ absence as a finding, not refuse to run because of it — see
 
 ## The new commands — a documented 0/1/2 scheme
 
-`validate`, `rules`, `benchmark`, `freshness`, `check-config`, `routing-check`, `eval` (and `profile`, `history`, which don't have a meaningful "found a problem" state and just use 0/1 — `history record` returns `1` if it cannot publish atomically: a malformed `--scores-json`/`--packs-json`, a mid-write failure, or exhausting its id-collision retries; on any of these nothing is published and no partial review is left behind):
+`validate`, `rules`, `benchmark`, `freshness`, `check-config`, `routing-check`, `eval` (and `profile`, `history`, `board`, which don't have a meaningful "found a problem" state and just use 0/1 — `history record` returns `1` if it cannot publish atomically: a malformed `--scores-json`/`--packs-json`, a mid-write failure, or exhausting its id-collision retries; on any of these nothing is published and no partial review is left behind):
 
 | Code | Meaning |
 |---|---|

@@ -63,6 +63,7 @@ Commands:
   install-project [dir] Add AKOS integration files to an existing project
   link-project         Alias for install-project (current directory)
   list-packs [opts]    List stable knowledge packs (--all for every status, --status draft|deprecated|stable)
+  board [packs]        Draw the library, one square per pack; name packs to light only those (--line for chats)
   list-agents          List all review agents
   list-skills          List the agent skills (Claude Code + Codex CLI)
   show-profile [name]  Show a reasoning profile (or list them)
@@ -571,6 +572,7 @@ main() {
     install-project)    cmd_install_project install-project "$@" ;;
     link-project)       cmd_install_project link-project "$@" ;;
     list-packs)         cmd_list_packs "$@" ;;
+    board)              "$AKOS_PYTHON" "$AKOS_HOME/bin/board.py" "$@" ;;
     list-agents)        cmd_list_agents ;;
     list-skills)        cmd_list_skills ;;
     show-profile)       cmd_show_profile "$@" ;;

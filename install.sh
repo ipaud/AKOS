@@ -194,6 +194,11 @@ packs="$(find "$AKOS_HOME/packs" -mindepth 2 -maxdepth 2 -type d | wc -l | tr -d
 agents="$(find "$AKOS_HOME/agents" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')"
 cat <<EOF
 
+▄██████▄ ██  ▄██▀ ▄██████▄ ▄███████
+██    ██ ██▄██▀   ██    ██ ██▄▄▄▄▄
+████████ ██▀██▄   ██    ██  ▀▀▀▀▀██
+██    ██ ██  ▀██▄ ▀██████▀ ███████▀
+
 ${c_bold}AKOS installed.${c_reset}
   Packs:   $packs
   Skills:  akos · akos-review            (Claude Code + Codex CLI)
@@ -202,6 +207,7 @@ ${c_bold}AKOS installed.${c_reset}
 
 Next:
   akos doctor                  # health check
+  akos board                   # the library, one square per pack
   cd <your-project> && akos install-project   # wire AKOS into a project
 
 Skills are live in both tools — start a new session and invoke 'akos'
