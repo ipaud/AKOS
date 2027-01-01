@@ -1,0 +1,612 @@
+{
+"AlertTriangle": [
+"...XX...",
+"..XXXX..",
+"..X..X..",
+".XX..XX.",
+".XX..XX.",
+"XXXXXXXX",
+"XXX..XXX",
+"XXXXXXXX"
+],
+"ArrowLeft": [
+"........",
+"..X.....",
+".XX.....",
+"XXXXXXXX",
+"XXXXXXXX",
+".XX.....",
+"..X.....",
+"........"
+],
+"ArrowRight": [
+"........",
+".....X..",
+".....XX.",
+"XXXXXXXX",
+"XXXXXXXX",
+".....XX.",
+".....X..",
+"........"
+],
+"ArrowUpRight": [
+"........",
+"..XXXXX.",
+"....XXX.",
+"...XXXX.",
+"..XXX.X.",
+".XXX....",
+".XX.....",
+"........"
+],
+"Ban": [
+"..XXXX..",
+".XXXXXX.",
+"XXXXXXXX",
+"X......X",
+"X......X",
+"XXXXXXXX",
+".XXXXXX.",
+"..XXXX.."
+],
+"BookOpen": [
+"........",
+"XXX..XXX",
+"X..XX..X",
+"X..XX..X",
+"X..XX..X",
+"X..XX..X",
+"XXXXXXXX",
+"...XX..."
+],
+"Bot": [
+"...XX...",
+"...XX...",
+"XXXXXXXX",
+"X..XX..X",
+"X..XX..X",
+"XXXXXXXX",
+"XX....XX",
+"XXXXXXXX"
+],
+"Boxes": [
+"..XXXX..",
+"..XXXX..",
+"..XXXX..",
+"........",
+"XXX..XXX",
+"XXX..XXX",
+"XXX..XXX",
+"........"
+],
+"Camera": [
+"..XXX...",
+"XXXXXXXX",
+"XXX..XXX",
+"XX.XX.XX",
+"XX.XX.XX",
+"XXX..XXX",
+"XXXXXXXX",
+"........"
+],
+"Check": [
+"........",
+".......X",
+"......XX",
+"X....XX.",
+"XX..XX..",
+".XXXX...",
+"..XX....",
+"........"
+],
+"CheckCircle2": [
+"..XXXX..",
+".XXXXXX.",
+"XXXXXX.X",
+"XXXXX.XX",
+"X.XX.XXX",
+"XX..XXXX",
+".XXXXXX.",
+"..XXXX.."
+],
+"ChevronDown": [
+"........",
+"........",
+"XX....XX",
+"XXX..XXX",
+".XXXXXX.",
+"..XXXX..",
+"...XX...",
+"........"
+],
+"ChevronLeft": [
+"....XX..",
+"...XXX..",
+"..XXX...",
+".XXX....",
+".XXX....",
+"..XXX...",
+"...XXX..",
+"....XX.."
+],
+"ChevronUp": [
+"........",
+"...XX...",
+"..XXXX..",
+".XXXXXX.",
+"XXX..XXX",
+"XX....XX",
+"........",
+"........"
+],
+"ChevronRight": [
+"..XX....",
+"..XXX...",
+"...XXX..",
+"....XXX.",
+"....XXX.",
+"...XXX..",
+"..XXX...",
+"..XX...."
+],
+"Circle": [
+"..XXXX..",
+".XXXXXX.",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX",
+".XXXXXX.",
+"..XXXX.."
+],
+"CircleDashed": [
+"..X..X..",
+".X....X.",
+"X......X",
+"........",
+"........",
+"X......X",
+".X....X.",
+"..X..X.."
+],
+"ClipboardList": [
+"..XXXX..",
+"XXXXXXXX",
+"X......X",
+"X.XXXX.X",
+"X......X",
+"X.XXXX.X",
+"X......X",
+"XXXXXXXX"
+],
+"Copy": [
+"XXXXXX..",
+"X....X..",
+"X.XXXXXX",
+"X.X....X",
+"X.X....X",
+"XXX....X",
+"..X....X",
+"..XXXXXX"
+],
+"Cpu": [
+".X.XX.X.",
+"XXXXXXXX",
+".X....X.",
+"XX.XX.XX",
+"XX.XX.XX",
+".X....X.",
+"XXXXXXXX",
+".X.XX.X."
+],
+"ExternalLink": [
+"XXX.XXXX",
+"X....XXX",
+"X....XXX",
+"X...XX.X",
+"X..XX...",
+"X......X",
+"X......X",
+"XXXXXXXX"
+],
+"FileSearch": [
+"XXXXXX..",
+"X....X..",
+"X.......",
+"X..XXX..",
+"X.XX.XX.",
+"X..XXX..",
+"X.....X.",
+"XXX....X"
+],
+"FileText": [
+"XXXXXX..",
+"X....XX.",
+"X.....XX",
+"X.XXX..X",
+"X......X",
+"X.XXXX.X",
+"X......X",
+"XXXXXXXX"
+],
+"ScrollText": [
+"XXXXXX..",
+"X....XX.",
+"X.....XX",
+"X.XXX..X",
+"X......X",
+"X.XXXX.X",
+"X......X",
+"XXXXXXXX"
+],
+"FlaskConical": [
+"..XXXX..",
+"...XX...",
+"...XX...",
+"..XXXX..",
+".XX..XX.",
+".XXXXXX.",
+"XXXXXXXX",
+"XXXXXXXX"
+],
+"Gauge": [
+"..XXXX..",
+".X....X.",
+"X....X.X",
+"X...X..X",
+"X..XX..X",
+"X..XX..X",
+"X......X",
+"XXXXXXXX"
+],
+"GaugeCircle": [
+"..XXXX..",
+".X....X.",
+"X....X.X",
+"X...X..X",
+"X..XX..X",
+"X..XX..X",
+"X......X",
+"XXXXXXXX"
+],
+"GitBranch": [
+"XX...XX.",
+"XX...XX.",
+".X....X.",
+".XXXXXX.",
+".X......",
+".X......",
+"XX......",
+"XX......"
+],
+"Globe": [
+"..XXXX..",
+".X.XX.X.",
+"X..XX..X",
+"XXXXXXXX",
+"X..XX..X",
+"X..XX..X",
+".X.XX.X.",
+"..XXXX.."
+],
+"GripVertical": [
+"..X..X..",
+"........",
+"..X..X..",
+"........",
+"..X..X..",
+"........",
+"..X..X..",
+"........"
+],
+"History": [
+"..XXXX..",
+".X....X.",
+"X..X...X",
+"X..X...X",
+"X..XXX.X",
+"X......X",
+".X....X.",
+"..XXXX.."
+],
+"Layers": [
+"XXXXXX..",
+"XXXXXX..",
+"XXXXXX.X",
+"XXXXXX.X",
+"XXXXXX.X",
+"XXXXXX.X",
+".......X",
+"..XXXXXX"
+],
+"Library": [
+"XX.XX...",
+"XX.XX...",
+"XX.XX.X.",
+"XX.XX.X.",
+"XX.XX.XX",
+"XX.XX..X",
+"XX.XX..X",
+"XXXXXXXX"
+],
+"LinkIcon": [
+"........",
+"XXXXX...",
+"X...X...",
+"X.XXXXXX",
+"XXXXXX.X",
+"...X...X",
+"...XXXXX",
+"........"
+],
+"ListChecks": [
+"XX.XXXXX",
+"XX.XXXXX",
+"........",
+"XX.XXXXX",
+"XX.XXXXX",
+"........",
+"XX.XXXXX",
+"XX.XXXXX"
+],
+"Menu": [
+"XXXXXXXX",
+"XXXXXXXX",
+"........",
+"XXXXXXXX",
+"XXXXXXXX",
+"........",
+"XXXXXXXX",
+"XXXXXXXX"
+],
+"Minus": [
+"........",
+"........",
+"........",
+"XXXXXXXX",
+"XXXXXXXX",
+"........",
+"........",
+"........"
+],
+"MoreHorizontal": [
+"........",
+"........",
+"........",
+"XX.XX.XX",
+"XX.XX.XX",
+"........",
+"........",
+"........"
+],
+"Network": [
+"..XXXX..",
+"..XXXX..",
+"...XX...",
+".XXXXXX.",
+".X....X.",
+"XXX..XXX",
+"XXX..XXX",
+"XXX..XXX"
+],
+"Package": [
+"XXXXXXXX",
+"XXXXXXXX",
+"........",
+"XXXXXXXX",
+"XXX..XXX",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX"
+],
+"PanelLeft": [
+"XXXXXXXX",
+"XXX....X",
+"XXX....X",
+"XXX....X",
+"XXX....X",
+"XXX....X",
+"XXX....X",
+"XXXXXXXX"
+],
+"Play": [
+"XX......",
+"XXXX....",
+"XXXXXX..",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXX..",
+"XXXX....",
+"XX......"
+],
+"Plug": [
+".X....X.",
+".X....X.",
+"XXXXXXXX",
+"XXXXXXXX",
+".XXXXXX.",
+"..XXXX..",
+"...XX...",
+"...XX..."
+],
+"Radar": [
+"..XXXX..",
+".X....X.",
+"X..XX..X",
+"X.XXXX.X",
+"X.XXXX.X",
+"X..XX..X",
+".X....X.",
+"..XXXX.."
+],
+"Target": [
+"..XXXX..",
+".X....X.",
+"X..XX..X",
+"X.XXXX.X",
+"X.XXXX.X",
+"X..XX..X",
+".X....X.",
+"..XXXX.."
+],
+"Route": [
+"XXX.....",
+"XXX.....",
+".XXXXXX.",
+"......X.",
+".XXXXXX.",
+".X......",
+".XXXXXXX",
+".....XXX"
+],
+"Rss": [
+"XXXXX...",
+".....XX.",
+"XXX...X.",
+"...XX..X",
+"....X..X",
+"XX..X..X",
+"XX..X..X",
+"........"
+],
+"Search": [
+".XXXX...",
+"XX..XX..",
+"X....X..",
+"X....X..",
+"XX..XX..",
+".XXXXXX.",
+".....XXX",
+"......XX"
+],
+"Shield": [
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX",
+".XXXXXX.",
+"..XXXX..",
+"...XX..."
+],
+"ShieldAlert": [
+"XXXXXXXX",
+"XXX..XXX",
+"XXX..XXX",
+"XXXXXXXX",
+"XXX..XXX",
+".XXXXXX.",
+"..XXXX..",
+"...XX..."
+],
+"ShieldCheck": [
+"XXXXXXXX",
+"XXXXXX.X",
+"XXXXX.XX",
+"X.XX.XXX",
+"XX..XXXX",
+".XXXXXX.",
+"..XXXX..",
+"...XX..."
+],
+"Sparkles": [
+"...X....",
+"...X....",
+"..XXX...",
+"XXXXXXX.",
+"..XXX...",
+"...X..X.",
+"...X.XXX",
+"......X."
+],
+"Unlock": [
+"..XXXX..",
+".XX..XX.",
+".XX.....",
+"XXXXXXXX",
+"XXX..XXX",
+"XXX..XXX",
+"XXXXXXXX",
+"XXXXXXXX"
+],
+"User": [
+"..XXXX..",
+"..XXXX..",
+"..XXXX..",
+"........",
+".XXXXXX.",
+"XXXXXXXX",
+"XXXXXXXX",
+"XXXXXXXX"
+],
+"Users": [
+".XX..XX.",
+".XX..XX.",
+"........",
+"XXX..XXX",
+"XXX..XXX",
+"XXX..XXX",
+"XXX..XXX",
+"........"
+],
+"Workflow": [
+"XXX.....",
+"XXX.....",
+"XXX.....",
+".X......",
+".X...XXX",
+".XXXXXXX",
+".....XXX",
+"........"
+],
+"X": [
+"XX....XX",
+"XXX..XXX",
+".XXXXXX.",
+"..XXXX..",
+"..XXXX..",
+".XXXXXX.",
+"XXX..XXX",
+"XX....XX"
+],
+"XCircle": [
+"..XXXX..",
+".X....X.",
+"X.X..X.X",
+"X..XX..X",
+"X..XX..X",
+"X.X..X.X",
+".X....X.",
+"..XXXX.."
+],
+"ChevronDownIcon": [
+"........",
+"........",
+"XX....XX",
+"XXX..XXX",
+".XXXXXX.",
+"..XXXX..",
+"...XX...",
+"........"
+],
+"ChevronLeftIcon": [
+"....XX..",
+"...XXX..",
+"..XXX...",
+".XXX....",
+".XXX....",
+"..XXX...",
+"...XXX..",
+"....XX.."
+],
+"ChevronRightIcon": [
+"..XX....",
+"..XXX...",
+"...XXX..",
+"....XXX.",
+"....XXX.",
+"...XXX..",
+"..XXX...",
+"..XX...."
+]
+}

@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Added
+
+- **`brand/`**: logo files, the one-page brand rules, and the scripts that draw them.
+
 ### Changed
 
 - **New logo.** `docs/assets/akos-logo.png` and `akos-icon.png` now draw AKOS on a board of 64

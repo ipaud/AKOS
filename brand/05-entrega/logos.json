@@ -1,0 +1,17 @@
+{
+ "dark": "#141414",
+ "concepts": [
+  {
+   "name": "AKOS",
+   "idea": "64 casillas",
+   "symbol": "svg/a.svg",
+   "small": "svg/a-pequena.svg",
+   "lockup": "svg/akos.svg",
+   "onDark": "svg/akos-blanco.svg",
+   "white": "svg/akos-blanco.svg",
+   "black": "svg/akos.svg",
+   "icon": "svg/icono.svg",
+   "favicon": "svg/favicon.svg"
+  }
+ ]
+}

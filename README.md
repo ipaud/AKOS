@@ -357,6 +357,7 @@ benchmarks/   reproducible regression cases for rules/
 tests/        unit (Python unittest) + integration (bash) test suites
 docs/         architecture, contracts, rules, benchmarks, scoring, product,
               profiles, reviews, maintenance, cli, and migration documentation
+brand/        logo files, brand rules, and the scripts that draw them
 bin/akos      CLI
 ```
 
