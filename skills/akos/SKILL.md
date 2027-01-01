@@ -205,8 +205,8 @@ For each pack selected:
 ## 5. Apply
 
 Before you answer, run `akos board --line <packs you loaded>`. Open the reply
-with the active profile and that output, squares included, alone on the first
-line. The caller uses it to tell AKOS actually ran and to correct the routing
+with the active profile and that output pasted unchanged (squares, count, names),
+alone on the first line. The caller uses it to tell AKOS actually ran and to correct the routing
 if it's wrong, so keep it even when they ask for a short answer; it does not
 count towards a length they set:
 
