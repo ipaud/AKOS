@@ -514,10 +514,10 @@ from a review that did not happen is worse than no review, because it launders
 absence of evidence into evidence of absence. Silence from a lens is not a
 pass. Say the review did not happen and say which part.
 
-After the summary, close the chat reply with one line: the decision, then the
-packs the lenses read, one square each. `akos board --line <packs>` prints the
-part after the decision; without the CLI, use the family colours in
-`skills/akos/SKILL.md` step 5.
+After the summary, run `akos board --line <packs the lenses read>` and close the
+chat reply with the decision and that output, squares included, alone on the
+last line. Without the CLI, use the family colours in `skills/akos/SKILL.md`
+step 5.
 
 ```
 AKOS · PASS WITH FIXES · 🟧🟦🟩 3/64 · ux/wcag, frontend/react, security/owasp-top-10

@@ -204,10 +204,11 @@ For each pack selected:
 
 ## 5. Apply
 
-Open with one line naming the active profile and the packs you loaded, so the
-caller can tell AKOS actually ran and correct the routing if it's wrong. Each
-pack is one square, coloured by family. `akos board --line <packs>` prints
-everything after the profile:
+Before you answer, run `akos board --line <packs you loaded>`. Open the reply
+with the active profile and that output, squares included, alone on the first
+line. The caller uses it to tell AKOS actually ran and to correct the routing
+if it's wrong, so keep it even when they ask for a short answer; it does not
+count towards a length they set:
 
 ```
 AKOS · Production · 🟧🟦🟦🟩 4/64 · ux/wcag, frontend/react, backend/supabase, security/owasp-top-10
