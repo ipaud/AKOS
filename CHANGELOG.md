@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Changed
+
+- **`akos-board` shows all 64 squares in the terminal from the start**, as the other surfaces do.
+  Once a pack is read, the unread squares dim to grey; before, the terminal line had no squares
+  until the first read.
+
 ### Fixed
 
 - **`akos-board` no longer fails to load on a Claude Code version without hooks modules**
