@@ -229,6 +229,13 @@ for m in .claude-plugin/plugin.json .claude-plugin/marketplace.json \
   else fail "$m is not valid JSON"; fi
 done
 fi
+# Claude Code finds skills/ and agents/ by itself, and refuses a folder in
+# "agents": declaring one made the plugin impossible to install.
+if grep -qE '"agents"[[:space:]]*:' "$AKOS_HOME/.claude-plugin/plugin.json" "$AKOS_HOME/.claude-plugin/marketplace.json" 2>/dev/null; then
+  fail '.claude-plugin: remove "agents" — Claude Code finds agents/ by itself and refuses a folder there'
+else
+  ok "Claude Code manifests leave agents/ to be discovered"
+fi
 # Manifest versions must track VERSION, or installs ship a stale label.
 if [ -f "$AKOS_HOME/VERSION" ]; then
   ver="$(tr -d '[:space:]' < "$AKOS_HOME/VERSION")"

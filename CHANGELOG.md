@@ -20,6 +20,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
   squares, one per knowledge pack, coloured by family.
 - **README screenshots** show the redesigned site, in English, with all 14 reviewer agents.
 
+### Fixed
+
+- **Installing AKOS as a Claude Code plugin works again.** `/plugin install akos@akos` was refused
+  because the manifests named a folder in `agents`. Claude Code finds `agents/` and `skills/` by
+  itself, so they are no longer declared; `doctor.sh` fails if `agents` comes back.
+
 ## [1.21.0] — 2026-12-11
 
 ### Added
