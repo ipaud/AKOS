@@ -28,6 +28,12 @@ class TestBoard(unittest.TestCase):
     def test_every_shipped_domain_has_a_family(self):
         self.assertEqual([p for p in board.load_board() if board.family(p) == board.OTHER], [])
 
+    def test_claude_code_mod_has_the_same_packs_and_colours(self):
+        source = (AKOS_HOME / "mods/akos-board/hooks/packs.ts").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^  '([^']+/[^']+)',", source, re.M), board.load_board())
+        colours = {d: "#%02x%02x%02x" % rgb for domains, _, rgb, _ in board.FAMILIES.values() for d in domains}
+        self.assertEqual(dict(re.findall(r"'([a-z-]+)': '(#[0-9a-f]{6})'", source)), colours)
+
     def test_line_shows_one_square_per_pack_in_board_order(self):
         total = len(board.load_board())
         self.assertEqual(

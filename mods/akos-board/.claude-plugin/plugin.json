@@ -1,0 +1,10 @@
+{
+  "name": "akos-board",
+  "version": "0.1.0",
+  "description": "The AKOS board above the prompt: a square lights up for each pack the session reads.",
+  "author": { "name": "Pau Avila", "url": "https://github.com/ipaud" },
+  "homepage": "https://github.com/ipaud/AKOS",
+  "repository": "https://github.com/ipaud/AKOS",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

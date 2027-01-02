@@ -10,6 +10,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **`brand/`**: logo files, the one-page brand rules, and the scripts that draw them.
 - **`akos board`** draws the library in the terminal, one square per pack. Name packs to light only
   those; `--line` prints one line of emoji squares for chats.
+- **AKOS board for Claude Code** (`mods/akos-board`), an optional plugin: the board above the prompt,
+  in the VS Code panel and the desktop app, lighting each pack as it is read.
 - Both skills now show the packs they loaded as that line, and `install.sh` ends with the logo.
 
 ### Changed
