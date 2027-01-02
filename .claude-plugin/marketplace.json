@@ -19,6 +19,15 @@
       "keywords": ["knowledge", "review", "ux", "accessibility", "security", "architecture"],
       "skills": ["./skills/"],
       "agents": ["./agents/"]
+    },
+    {
+      "name": "akos-board",
+      "source": "./mods/akos-board",
+      "displayName": "AKOS board",
+      "description": "The AKOS board above the prompt: a square lights up for each pack the session reads.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "productivity"
     }
   ]
 }

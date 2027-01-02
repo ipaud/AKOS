@@ -199,7 +199,7 @@ Both skills show which packs they loaded, one square per pack, coloured by famil
 AKOS · Production · 🟦🟦🟦🟩 4/64 · backend/postgres, backend/rest, backend/supabase, security/owasp-api-top-10
 ```
 
-In a terminal, `akos board` draws the whole library, and `akos board backend/rest ux/wcag` lights only those packs.
+In a terminal, `akos board` draws the whole library, and `akos board backend/rest ux/wcag` lights only those packs. To see the board above the prompt in Claude Code, including its VS Code panel, install the optional [`akos-board`](mods/akos-board/README.md) plugin.
 
 ## Use with specific tools
 
@@ -354,6 +354,7 @@ core/         how agents reason (constitution, authority, profiles, pipeline, sc
 packs/        knowledge packs by domain + personal layer(s)
 agents/       14 reviewer role definitions
 skills/       akos + akos-review (Claude Code and Codex CLI)
+mods/         optional Claude Code mods: the AKOS board above the prompt
 workflows/    task-level review flows
 templates/    per-tool integration templates
 prompts/      ready-to-paste prompts (fallback for tools without skills)
