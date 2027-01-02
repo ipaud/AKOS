@@ -66,7 +66,9 @@ class TestSelfScanGate(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         script = Path(tmp.name) / "akos"
         script.write_text(
-            "#!/usr/bin/env python3\n"
+            # The interpreter running the tests, not whatever `python3` is on
+            # PATH: a shim there made every fake exit 1 without printing JSON.
+            f"#!{sys.executable}\n"
             "import json, sys\n"
             f"print(json.dumps({payload!r}))\n"
             f"raise SystemExit({returncode})\n"
