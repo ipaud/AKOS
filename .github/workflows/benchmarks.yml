@@ -21,6 +21,8 @@ jobs:
         run: |
           mkdir -p benchmarks
           python3 benchmarks/runners/run.py run --format json > benchmarks/report.json
+          # akos:allow CI_STEP_MASKED — this line only writes the report; the
+          # next step is the gate.
           python3 benchmarks/runners/run.py run > benchmarks/report.md || true
           # report.md/json are gitignored on purpose (regenerate, don't commit) —
           # uploaded as a workflow artifact instead, for anyone who wants the
