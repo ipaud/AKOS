@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+## [2.0.1] — 2027-01-02
+
 ### Changed
 
 - **`akos-board` shows all 64 squares in the terminal from the start**, as the other surfaces do.
