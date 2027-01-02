@@ -9,11 +9,18 @@ Last reviewed: 2027-01-02.
 
 ## Now
 
-- **External rule roots** (1.21.0). Lets optional extensions run their detectors through the
-  core runner. The first consumer is a design kit, run against two real projects before release.
-  ADR 0001.
-- **External evidence** (1.21.0). `--evidence FILE` attaches an extension's observations to
-  findings without re-scoring them, so the review can cite rendered evidence. ADR 0002.
+Everything here shipped in 2.0.0. What is open is the evidence, not the code.
+
+- **Prove the two new detectors on real repositories.** `CI_STEP_MASKED` found nothing in the
+  five real projects it ran on, so it is validated on fixtures only. `SWALLOWED_ERROR` was
+  narrowed on two real repositories, but its benchmark cases are synthetic. The first real
+  finding or false positive of each becomes a `real-` benchmark case.
+- **`akos-guard` in daily use** (0.1.0). Confirmed once in a real Claude Code session
+  (2027-01-02): a migration with no RLS was reported, Claude fixed it, and the guard stayed quiet
+  on the corrected file. The credential path has only run against a simulated hook payload. It
+  stays 0.1.0 until it has been on through ordinary work.
+- **Run versus read, in a live review.** `akos-review` now runs the project's own checks before
+  the testing and release lenses. The step is written and wired; no full review has used it yet.
 
 ## Next
 
@@ -103,6 +110,15 @@ every audit pass.
 
 ## Recently shipped (context for what's *not* on this list anymore)
 
+- **2.0.0 (2027-01-02).** Two detectors (`CI_STEP_MASKED`, `SWALLOWED_ERROR`), Anthropic and
+  OpenAI key prefixes in `SECRET_IN_SOURCE`, the optional `akos-guard` plugin, the run-versus-read
+  step in `akos-review`, and `akos eval` grading several reports of one case. The detectors came
+  from comparing AKOS with a community plugin: its knowledge could not enter as packs (Level 4
+  source, full routing table), but three of its mechanisms had no counterpart here. Also the
+  board (`akos board`, `akos-board`) and the new logo.
+- **External rule roots and external evidence, 1.21.0 (2026-12-11).** `--rules-root` runs an
+  extension's detectors through the core runner and `--evidence` attaches its observations to
+  findings without re-scoring them. ADR 0001 and 0002. The first consumer is a design kit.
 - **Article 2's wording caught up to what three other files already assumed
   (2026-08-01).** The constitution's floor listed "keyboard reachability";
   `accessibility-reviewer.md`'s own CRITICAL example is invisible focus — a
