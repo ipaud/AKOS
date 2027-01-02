@@ -1,0 +1,15 @@
+case_id: swallowed-error-flagged
+domain: architecture
+level: B
+rules_under_test: [SWALLOWED_ERROR]
+must_detect:
+  - rule_id: SWALLOWED_ERROR
+    path: fixture/src/orders.ts
+    line: 4
+  - rule_id: SWALLOWED_ERROR
+    path: fixture/src/orders.ts
+    line: 6
+  - rule_id: SWALLOWED_ERROR
+    path: fixture/src/sync.py
+    line: 5
+must_not_detect: []

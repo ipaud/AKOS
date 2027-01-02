@@ -1,0 +1,7 @@
+{
+  "name": "masked",
+  "scripts": {
+    "lint": "eslint . || true",
+    "test": "vitest run"
+  }
+}

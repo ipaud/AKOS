@@ -1,0 +1,12 @@
+case_id: secret-ai-vendor-keys
+domain: security
+level: A
+rules_under_test: [SECRET_IN_SOURCE]
+must_detect:
+  - rule_id: SECRET_IN_SOURCE
+    path: fixture/src/llm.ts
+    line: 1
+  - rule_id: SECRET_IN_SOURCE
+    path: fixture/src/llm.ts
+    line: 3
+must_not_detect: []

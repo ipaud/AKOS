@@ -1,0 +1,19 @@
+id: CI_STEP_MASKED
+title: CI step or check script cannot fail
+domain: devops
+level: A
+severity:
+  default: HIGH
+confidence: High
+related_packs:
+  - devops/ci-cd
+  - devops/git
+detector: rules/devops/ci-step-masked.py
+applies_to:
+  glob: ["**/.github/workflows/*.yml", "**/.github/workflows/*.yaml", "**/.gitlab-ci.yml", "**/package.json", "**/*.sh", "**/Makefile"]
+  target: project-source
+recommendation: This command's failure is discarded, so the step reports success whatever happens. Remove the fallback so the step can fail. If the step is meant to be informational, say so where the reader sees it (put "advisory" in the step name or a comment on the step), or mark it "akos:allow CI_STEP_MASKED".
+references:
+  - packs/devops/ci-cd/engineering-rules.md
+version: 1
+status: stable

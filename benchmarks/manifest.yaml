@@ -48,6 +48,16 @@ cases:
     path: cases/destructive-unguarded-flagged
   - id: destructive-guard-does-not-bleed
     path: cases/destructive-guard-does-not-bleed
+  - id: ci-step-masked-flagged
+    path: cases/ci-step-masked-flagged
+  - id: ci-step-advisory-not-flagged
+    path: cases/ci-step-advisory-not-flagged
+  - id: swallowed-error-flagged
+    path: cases/swallowed-error-flagged
+  - id: swallowed-error-explained-not-flagged
+    path: cases/swallowed-error-explained-not-flagged
+  - id: secret-ai-vendor-keys
+    path: cases/secret-ai-vendor-keys
   - id: level-c-mock-ux-review
     path: cases/level-c-mock-ux-review
   - id: level-c-mock-security-review

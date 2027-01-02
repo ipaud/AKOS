@@ -1,0 +1,8 @@
+case_id: ci-step-advisory-not-flagged
+domain: devops
+level: A
+rules_under_test: [CI_STEP_MASKED]
+must_detect: []
+must_not_detect:
+  - rule_id: CI_STEP_MASKED
+    path: fixture/.github/workflows/ci.yml

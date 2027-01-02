@@ -1,0 +1,24 @@
+name: ci
+on: [pull_request]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck (advisory)
+        run: shellcheck ./*.sh || true
+
+      - name: clean up the previous run
+        run: |
+          docker rm -f test-db || true
+          rm -rf .cache || true
+
+      - name: count the TODO markers
+        run: |
+          grep -rn TODO src || true
+          VERSION=$(cat VERSION || echo 0.0.0)
+
+      - name: unit tests
+        run: npm test
