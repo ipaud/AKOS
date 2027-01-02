@@ -242,7 +242,7 @@ is not a dismissal: it means the observation passed where it looked. Ignore
 names the evidence file means the file broke the contract; rerun without it
 and say so in Coverage.
 
-Ten executable detectors cover checks the lenses would otherwise perform by
+Twelve executable detectors cover checks the lenses would otherwise perform by
 reading: hardcoded secrets (`SECRET_IN_SOURCE`), `service_role` reachable from
 client code (`SERVICE_ROLE_IN_CLIENT`), Supabase tables created without RLS
 (`SUPABASE_RLS_DISABLED`), always-true RLS policies
@@ -253,7 +253,10 @@ client code (`SERVICE_ROLE_IN_CLIENT`), Supabase tables created without RLS
 (`A11Y_SELECT_NO_LABEL` — worse than an unlabeled input: no placeholder
 fallback, so zero accessible name in any modality), optional-token-gated API
 hooks (`CONDITIONAL_API_AUTH` — Level B lead; confirm alternate auth and route
-registration before reporting), and knowledge packs past their review date
+registration before reporting), CI steps and check scripts that cannot fail
+(`CI_STEP_MASKED`), errors caught and discarded (`SWALLOWED_ERROR` — Level B
+lead; confirm the failure is really hidden from the caller before reporting),
+and knowledge packs past their review date
 (`PACK_EXPIRED`). A regex that runs is more reliable than a model asked to
 grep, and it costs one command.
 

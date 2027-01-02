@@ -1,0 +1,23 @@
+name: ci
+on: [pull_request]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: rules registry sanity
+        run: python3 rules/runner.py list 2>/dev/null || echo "skipped"
+
+      - name: type check
+        continue-on-error: true
+        run: npx tsc --noEmit
+
+      - name: unit tests
+        run: |
+          npm ci
+          npm test || true
+
+      - name: publish generated docs
+        run: git commit -am "docs" --no-verify

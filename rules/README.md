@@ -17,7 +17,7 @@ No central index file. Rules are discovered by globbing `rules/*/*.yaml`, the sa
 - **Level B** — heuristic. The detection mechanism is still a deterministic script, but the underlying question can't be answered by text-matching alone (e.g. real HTML/JSX label association is a tree-structural relationship, not a regex). Level B rules are capped at MEDIUM severity regardless of profile and are excluded from CRITICAL-only exit-code gating.
 - **Level C** (LLM-assisted) is not implemented as executable rules — see `benchmarks/` for how the harness handles optional LLM-assisted evaluation.
 
-## The 10 rules shipped today
+## The 12 rules shipped today
 
 | Rule | Domain | Level | Default severity |
 |---|---|---|---|
@@ -30,9 +30,11 @@ No central index file. Rules are discovered by globbing `rules/*/*.yaml`, the sa
 | `A11Y_SELECT_NO_LABEL` | accessibility | B | MEDIUM (capped) |
 | `MIGRATION_NO_DOWN_FILE` | devops | A | HIGH |
 | `DESTRUCTIVE_MIGRATION_NO_GUARD` | devops | A | HIGH |
+| `CI_STEP_MASKED` | devops | A | HIGH |
+| `SWALLOWED_ERROR` | architecture | B | MEDIUM (capped) |
 | `PACK_EXPIRED` | meta | A | MEDIUM |
 
-`PACK_EXPIRED` is different from the other nine: it scans AKOS's own `packs/`, not a consuming project's source (`applies_to.target: akos-packs`), and is dual-wired directly into `doctor.sh` for that reason. `A11Y_SELECT_NO_LABEL` shares its tag-scanning helpers with `A11Y_INPUT_NO_LABEL` via `schemas/a11y_dom_utils.py` rather than duplicating them — same heuristic shape, same already-learned false-positive/false-negative fixes.
+`PACK_EXPIRED` is different from the other eleven: it scans AKOS's own `packs/`, not a consuming project's source (`applies_to.target: akos-packs`), and is dual-wired directly into `doctor.sh` for that reason. `A11Y_SELECT_NO_LABEL` shares its tag-scanning helpers with `A11Y_INPUT_NO_LABEL` via `schemas/a11y_dom_utils.py` rather than duplicating them — same heuristic shape, same already-learned false-positive/false-negative fixes.
 
 ## Suppression
 

@@ -1,0 +1,21 @@
+case_id: ci-step-masked-flagged
+domain: devops
+level: A
+rules_under_test: [CI_STEP_MASKED]
+must_detect:
+  - rule_id: CI_STEP_MASKED
+    path: fixture/.github/workflows/ci.yml
+    line: 11
+  - rule_id: CI_STEP_MASKED
+    path: fixture/.github/workflows/ci.yml
+    line: 14
+  - rule_id: CI_STEP_MASKED
+    path: fixture/.github/workflows/ci.yml
+    line: 20
+  - rule_id: CI_STEP_MASKED
+    path: fixture/.github/workflows/ci.yml
+    line: 23
+  - rule_id: CI_STEP_MASKED
+    path: fixture/package.json
+    line: 4
+must_not_detect: []

@@ -22,7 +22,7 @@ If a rule or domain isn't covered by any case, that's a real gap, not a hidden o
 
 ## Level A/B vs. Level C
 
-The 33 cases split 31 deterministic (Level A/B, the rules engine) and 2 Level-C (mock-provider, keyword-matched). The deterministic cases are the ones the recall/precision arithmetic covers — Level C cases are graded pass/fail individually and explicitly not pooled into that arithmetic, since "does the response mention this phrase" is a much weaker signal than "did the detector find this exact line."
+The 38 cases split 36 deterministic (Level A/B, the rules engine) and 2 Level-C (mock-provider, keyword-matched). The deterministic cases are the ones the recall/precision arithmetic covers — Level C cases are graded pass/fail individually and explicitly not pooled into that arithmetic, since "does the response mention this phrase" is a much weaker signal than "did the detector find this exact line."
 
 ## Real bugs this benchmark suite already caught
 

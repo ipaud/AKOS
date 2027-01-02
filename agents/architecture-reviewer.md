@@ -29,7 +29,7 @@ Reviews structural decisions: right-sized layering, dependency direction, coupli
 
 ## Review checklist
 
-Import-direction check, unplug test (business logic testable without DB/framework?), composition-root check, boundary-cost check (interfaces present without a real second implementation = over-engineering; missing where genuine volatility exists = under-engineering). Plus SOLID and pattern-overuse scans.
+Import-direction check, unplug test (business logic testable without DB/framework?), composition-root check, boundary-cost check (interfaces present without a real second implementation = over-engineering; missing where genuine volatility exists = under-engineering). Plus SOLID and pattern-overuse scans. One deterministic detector runs before you are dispatched (`skills/akos-review/SKILL.md` step 3): `SWALLOWED_ERROR`. It is a Level B lead: confirm the failure is really hidden from the caller, then carry its `rule_id`.
 
 ## Severity levels
 

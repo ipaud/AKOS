@@ -50,6 +50,12 @@ VENDOR_PATTERNS = {
         for label, family in PRIVATE_KEY_FAMILIES.items()
     },
     "aws_access_key": re.compile(r"AKIA[0-9A-Z]{16}"),
+    "anthropic_api_key": re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}"),
+    # Legacy keys are one alphanumeric run; current ones carry a scope prefix.
+    # The length floor keeps hyphenated identifiers that start with `sk-` out.
+    "openai_api_key": re.compile(
+        r"\bsk-(?:[A-Za-z0-9]{40,}|(?:proj|svcacct|admin)-[A-Za-z0-9_-]{40,})"
+    ),
     "github_fine_grained_pat": re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
     "github_token": re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
     "slack_token": re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}"),

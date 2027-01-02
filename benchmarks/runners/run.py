@@ -46,6 +46,9 @@ LINE_TOLERANCE = 3
 # to leave the repo self-scan clean (P0-4).
 SECRET_PLACEHOLDERS = {
     "{{AKOS_TEST_AWS_ACCESS_KEY}}": "AKIA" + "ABCDEFGHIJKLMNOP",
+    "{{AKOS_TEST_ANTHROPIC_API_KEY}}": "sk-" + "ant-api03-AbCdEfGhIjKlMnOpQrStUvWx",
+    "{{AKOS_TEST_OPENAI_API_KEY}}":
+        "sk-" + "proj-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789AbCdEfGh",
     "{{AKOS_TEST_GITHUB_FINE_GRAINED_PAT}}":
         "github_" + "pat_11AA22BB33CC" + "44DD55EE66FF77GG88HH",
     "{{AKOS_TEST_OPENSSH_PRIVATE_KEY}}":

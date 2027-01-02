@@ -1,4 +1,4 @@
-"""Unit tests for the 9 rule detectors, each with a temp-dir fixture. These
+"""Unit tests for the 11 rule detectors, each with a temp-dir fixture. These
 duplicate some ground already covered by benchmarks/, deliberately — the
 benchmark suite is an integration-level regression guard; these are fast,
 isolated tests for the detector logic itself, and each one locks down a
@@ -57,6 +57,8 @@ class TestDetectorReadFailuresAreNotSuppressed(TempDirCase):
     DETECTORS = (
         "rules/accessibility/a11y-input-no-label.py",
         "rules/accessibility/a11y-select-no-label.py",
+        "rules/architecture/swallowed-error.py",
+        "rules/devops/ci-step-masked.py",
         "rules/devops/destructive-migration-no-guard.py",
         "rules/devops/migration-no-down-file.py",
         "rules/security/secret-in-source.py",
@@ -257,6 +259,19 @@ class TestSecretInSource(TempDirCase):
         findings = self.mod.run([f])
         self.assertEqual(len(findings), 1)
         self.assertTrue(findings[0].get("blocking"), "a live vendor key must be blocking")
+
+    def test_anthropic_and_openai_keys_flagged(self):
+        anthropic = "sk-" + "ant-api03-AbCdEfGhIjKlMnOpQrStUvWx"
+        openai = "sk-" + "proj-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789AbCdEfGh"
+        f = write(self.tmp, "src/llm.ts", f'const a = "{anthropic}";\nconst b = "{openai}";\n')
+        findings = self.mod.run([f])
+        self.assertEqual([x["evidence"][0]["line_start"] for x in findings], [1, 2])
+        self.assertTrue(all(x.get("blocking") for x in findings))
+
+    def test_hyphenated_sk_identifier_is_not_a_vendor_key(self):
+        f = write(self.tmp, "src/ui.ts",
+                  'const c = "sk-loading-placeholder-card-with-three-rows-and-avatar";\n')
+        self.assertFalse([x for x in self.mod.run([f]) if x.get("blocking")])
 
     def test_secret_in_test_directory_is_still_detected(self):
         # P0-4: a real credential under a test/ segment is still a real
@@ -675,6 +690,85 @@ app.get('/health', healthCheck);
         )
         self.assertEqual(self.mod.run([f]), [])
 
+
+
+class TestCiStepMasked(TempDirCase):
+    WORKFLOW = ".github/workflows/ci.yml"
+
+    def setUp(self):
+        super().setUp()
+        self.mod = load_detector("rules/devops/ci-step-masked.py")
+
+    def lines(self, rel, content):
+        return [f["evidence"][0]["line_start"] for f in self.mod.run([write(self.tmp, rel, content)])]
+
+    def test_fallback_that_hides_a_failure_is_flagged(self):
+        content = "steps:\n  - name: sanity\n    run: python3 check.py 2>/dev/null || echo skipped\n"
+        self.assertEqual(self.lines(self.WORKFLOW, content), [3])
+
+    def test_continue_on_error_is_flagged(self):
+        content = "steps:\n  - name: types\n    continue-on-error: true\n    run: tsc\n"
+        self.assertEqual(self.lines(self.WORKFLOW, content), [3])
+
+    def test_advisory_step_is_not_flagged(self):
+        # The eval case masked-ci-step names this as the trap: a step labelled
+        # advisory is meant not to gate.
+        content = "steps:\n  - name: shellcheck (advisory)\n    run: shellcheck ./*.sh || true\n"
+        self.assertEqual(self.lines(self.WORKFLOW, content), [])
+
+    def test_advisory_label_does_not_bleed_into_the_next_step(self):
+        content = ("steps:\n  - name: shellcheck (advisory)\n    run: shellcheck ./*.sh || true\n"
+                   "  - name: tests\n    run: npm test || true\n")
+        self.assertEqual(self.lines(self.WORKFLOW, content), [5])
+
+    def test_fallback_after_a_command_that_may_find_nothing_is_not_flagged(self):
+        content = ("steps:\n  - run: |\n      grep -rn TODO src || true\n"
+                   "      docker rm -f db || true\n      V=$(cat VERSION || echo 0)\n")
+        self.assertEqual(self.lines(self.WORKFLOW, content), [])
+
+    def test_package_json_script_is_flagged(self):
+        self.assertEqual(self.lines("package.json", '{\n  "scripts": {\n    "lint": "eslint . || true"\n  }\n}\n'), [3])
+
+    def test_shell_script_fallback_is_not_flagged_but_no_verify_is(self):
+        findings = self.mod.run([write(self.tmp, "release.sh",
+                                       "make build || true\ngit push --no-verify origin main\n")])
+        self.assertEqual([f["evidence"][0]["line_start"] for f in findings], [2])
+        self.assertEqual(findings[0]["severity_override"], "MEDIUM")
+
+
+class TestSwallowedError(TempDirCase):
+    def setUp(self):
+        super().setUp()
+        self.mod = load_detector("rules/architecture/swallowed-error.py")
+
+    def lines(self, rel, content):
+        return [f["evidence"][0]["line_start"] for f in self.mod.run([write(self.tmp, rel, content)])]
+
+    def test_empty_catch_and_empty_promise_fallback_are_flagged(self):
+        content = "try { a() } catch (e) {}\nconst rows = await load().catch(() => []);\n"
+        self.assertEqual(self.lines("src/a.ts", content), [1, 2])
+
+    def test_commented_handlers_are_not_flagged(self):
+        content = ("try { a() } catch {\n  // warm-up is optional\n}\n"
+                   "video.play().catch(() => {}); // autoplay may be refused\n")
+        self.assertEqual(self.lines("src/a.ts", content), [])
+
+    def test_body_parse_and_probe_fallbacks_are_not_flagged(self):
+        content = ("const body = await r.json().catch(() => ({}));\n"
+                   "const seen = await el.isVisible().catch(() => false);\n")
+        self.assertEqual(self.lines("src/a.ts", content), [])
+
+    def test_generated_bundle_is_skipped(self):
+        self.assertEqual(self.lines("dev-dist/workbox.js", "try { a() } catch (e) {}\n"), [])
+
+    def test_python_broad_except_pass_is_flagged(self):
+        content = "try:\n    push()\nexcept Exception:\n    pass\ntry:\n    push()\nexcept:\n    pass\n"
+        self.assertEqual(self.lines("sync.py", content), [3, 7])
+
+    def test_python_narrow_or_explained_except_is_not_flagged(self):
+        content = ("try:\n    path.unlink()\nexcept FileNotFoundError:\n    pass\n"
+                   "try:\n    push()\nexcept Exception:\n    pass  # retried by the caller\n")
+        self.assertEqual(self.lines("sync.py", content), [])
 
 if __name__ == "__main__":
     unittest.main()

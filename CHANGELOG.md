@@ -13,6 +13,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **AKOS board for Claude Code** (`mods/akos-board`), an optional plugin: the board above the prompt,
   in the VS Code panel and the desktop app, lighting each pack as it is read.
 - Both skills now show the packs they loaded as that line, and `install.sh` ends with the logo.
+- **`CI_STEP_MASKED`** (devops, Level A, HIGH): a CI step or package.json script whose failure is
+  discarded (`|| true`, `|| echo`, `continue-on-error: true`), and `git ... --no-verify` in CI and
+  scripts (MEDIUM). A step labelled advisory is left alone.
+- **`SWALLOWED_ERROR`** (architecture, Level B, MEDIUM): an empty `catch`, `.catch(() => {})` or
+  `.catch(() => [])`, and a broad Python `except` whose body is `pass`. A handler with a comment is
+  read as a stated decision.
+- **`SECRET_IN_SOURCE`** now recognises Anthropic and OpenAI API keys by prefix.
 
 ### Changed
 

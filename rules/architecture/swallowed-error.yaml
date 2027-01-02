@@ -1,0 +1,20 @@
+id: SWALLOWED_ERROR
+title: Error caught and discarded
+domain: architecture
+level: B
+severity:
+  default: MEDIUM
+confidence: Moderate
+related_packs:
+  - architecture/philosophy-of-software-design
+  - devops/observability
+detector: rules/architecture/swallowed-error.py
+applies_to:
+  glob: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs", "**/*.py"]
+  target: project-source
+recommendation: Review this lead. The error is caught and nothing is done with it, so a real failure looks like success or like empty data. Handle it, rethrow it, or record it with enough context to diagnose. If ignoring it is deliberate, say why in a comment inside the handler.
+references:
+  - packs/architecture/philosophy-of-software-design/engineering-rules.md
+  - packs/devops/observability/engineering-rules.md
+version: 1
+status: stable
