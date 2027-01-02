@@ -56,9 +56,11 @@ export const register: Register = on => {
       return (
         <Box gap="sm">
           <Text>
-            {PACKS.filter(p => packs.includes(p)).map(p => (
-              <Text color={COLORS[p.split('/')[0] ?? ''] ?? UNLIT}>■</Text>
-            ))}
+            {PACKS.map(p =>
+              isEmpty || packs.includes(p)
+                ? <Text color={COLORS[p.split('/')[0] ?? ''] ?? UNLIT}>■</Text>
+                : <Text color={UNLIT} dimColor>■</Text>
+            )}
             {` AKOS · ${count}`}
           </Text>
           <Button key="hide" label="Hide" onPress={hide} />

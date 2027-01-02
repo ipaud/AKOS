@@ -19,6 +19,7 @@ test('packs that are read light up, on every surface', async ($, on) => {
   for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...BAND, surface })
     expect(await ui.find({ type: 'Text', text: /2 of 64 packs/ })).toBeDefined()
+    if (surface === 'terminal') expect((await ui.findAll({ type: 'Text', text: /^■$/ })).length).toBe(64)
     await ui.unmount()
   }
 })
