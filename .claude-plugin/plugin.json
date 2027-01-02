@@ -11,7 +11,5 @@
   "homepage": "https://github.com/ipaud/AKOS",
   "repository": "https://github.com/ipaud/AKOS",
   "license": "MIT",
-  "keywords": ["knowledge", "review", "ux", "accessibility", "security", "architecture"],
-  "skills": "./skills/",
-  "agents": "./agents/"
+  "keywords": ["knowledge", "review", "ux", "accessibility", "security", "architecture"]
 }

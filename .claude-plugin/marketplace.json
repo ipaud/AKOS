@@ -16,9 +16,7 @@
       "version": "1.21.0",
       "license": "MIT",
       "category": "productivity",
-      "keywords": ["knowledge", "review", "ux", "accessibility", "security", "architecture"],
-      "skills": ["./skills/"],
-      "agents": ["./agents/"]
+      "keywords": ["knowledge", "review", "ux", "accessibility", "security", "architecture"]
     },
     {
       "name": "akos-board",
