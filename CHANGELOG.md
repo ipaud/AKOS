@@ -20,6 +20,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
   `.catch(() => [])`, and a broad Python `except` whose body is `pass`. A handler with a comment is
   read as a stated decision.
 - **`SECRET_IN_SOURCE`** now recognises Anthropic and OpenAI API keys by prefix.
+- **AKOS guard for Claude Code** (`mods/akos-guard`), an optional plugin: after each file Claude
+  edits, it runs the three security-floor detectors on that file and reports a blocking finding
+  back to Claude.
 
 ### Changed
 

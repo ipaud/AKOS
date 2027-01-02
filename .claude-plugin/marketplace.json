@@ -26,6 +26,15 @@
       "version": "0.1.0",
       "license": "MIT",
       "category": "productivity"
+    },
+    {
+      "name": "akos-guard",
+      "source": "./mods/akos-guard",
+      "displayName": "AKOS guard",
+      "description": "Runs the AKOS security-floor detectors on each file Claude edits and tells Claude when one fires.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "security"
     }
   ]
 }
