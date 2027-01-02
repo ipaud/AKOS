@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Fixed
+
+- **`akos-board` no longer fails to load on a Claude Code version without hooks modules**
+  (2.1.205 reported `hooks: expected record`). Its `hooks.json` now carries an empty `hooks`
+  record next to `modules`; those versions load it and draw nothing.
+
 ## [2.0.0] — 2027-01-02
 
 ### Added
