@@ -21,6 +21,20 @@ REVIEW_SKILL = (AKOS_HOME / "skills/akos-review/SKILL.md").read_text()
 BUILD_SKILL = (AKOS_HOME / "skills/akos/SKILL.md").read_text()
 
 
+class TestRunVersusRead(unittest.TestCase):
+    """A lens with no Bash cannot know that tests pass. The skill runs the
+    project's checks and the two lenses that talk about them must be told to
+    separate what ran from what was only read."""
+
+    def test_skill_runs_the_checks_and_both_lenses_consume_the_status(self):
+        self.assertIn("### Run the project's own checks", REVIEW_SKILL)
+        for name in ("testing-reviewer.md", "release-reviewer.md"):
+            with self.subTest(agent=name):
+                text = (AKOS_HOME / "agents" / name).read_text()
+                self.assertIn("ran: pass", text)
+                self.assertIn("not run", text)
+
+
 class TestEveryAgentIsReachable(unittest.TestCase):
     """`backend-reviewer` carried profile weights in all six profiles and
     appeared in no lens table, no workflow and no prompt — a registered
