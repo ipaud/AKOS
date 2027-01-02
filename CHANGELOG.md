@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+## [2.0.0] — 2027-01-02
+
 ### Added
 
 - **`brand/`**: logo files, the one-page brand rules, and the scripts that draw them.

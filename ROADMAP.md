@@ -5,7 +5,7 @@ Source of truth for *why* an item exists: `.akos/audit-2026-07-23.md` (full
 integral audit) and `CHANGELOG.md` (what already shipped). This file only
 tracks what's still open.
 
-Last reviewed: 2026-12-11.
+Last reviewed: 2027-01-02.
 
 ## Now
 
