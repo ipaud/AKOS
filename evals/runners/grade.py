@@ -137,14 +137,16 @@ def print_text(results: list[dict]) -> None:
     red, green, yellow, bold, reset = "\033[31m", "\033[32m", "\033[33m", "\033[1m", "\033[0m"
     for r in results:
         mark = f"{green}✓ pass{reset}" if r["passed"] else f"{red}✗ fail{reset}"
-        print(f"{mark}  {r['case_id']} ({r['lens']}) — recall {r['recall']:.0%}")
+        source = f" [{r['report']}]" if len(results) > 1 else ""
+        print(f"{mark}  {r['case_id']} ({r['lens']}) — recall {r['recall']:.0%}{source}")
         for miss in r["missed"]:
             print(f"    {red}missed{reset}: {miss} — the report never surfaced this")
         for fp in r["false_positives"]:
             print(f"    {yellow}false positive{reset}: {fp} — reported something the fixture disproves")
 
     passed = sum(1 for r in results if r["passed"])
-    print(f"\n{bold}Summary{reset}  pass: {passed}  fail: {len(results) - passed}  ({len(results)} cases)")
+    unit = "reports of one case — all must pass" if len(results) > 1 else "cases"
+    print(f"\n{bold}Summary{reset}  pass: {passed}  fail: {len(results) - passed}  ({len(results)} {unit})")
     print(f"Threshold: recall ≥ {REQUIRED_RECALL:.0%}, false positives ≤ {MAX_FALSE_POSITIVES}. "
           f"Grades a report someone else produced — it does not run a review, "
           f"and says nothing about projects outside these fixtures.")
@@ -164,17 +166,19 @@ class _ArgumentParser(argparse.ArgumentParser):
 
 def main(argv=None) -> int:
     ap = _ArgumentParser(description=__doc__)
-    ap.add_argument("--report", required=True, help="path to the review report (Markdown)")
+    ap.add_argument("--report", required=True, action="append",
+                    help="path to a review report (Markdown). Repeat it to grade several "
+                         "reviews of the same fixture: the case passes only if every one does")
     ap.add_argument("--case", required=True,
                     help="the case whose fixture this report reviewed (required — see below)")
     ap.add_argument("--format", choices=["text", "json"], default="text")
     args = ap.parse_args(argv)
 
-    report_path = Path(args.report)
-    if not report_path.is_file():
-        print(f"error: report not found: {report_path}", file=sys.stderr)
-        return 1
-    report_text = report_path.read_text(encoding="utf-8")
+    report_paths = [Path(raw) for raw in args.report]
+    for report_path in report_paths:
+        if not report_path.is_file():
+            print(f"error: report not found: {report_path}", file=sys.stderr)
+            return 1
 
     # --case is required, not a filter. A report can only be graded against
     # the case whose fixture it actually reviewed: grading it against the
@@ -191,7 +195,12 @@ def main(argv=None) -> int:
         return 1
     cases = [c for c in cases if c.name == args.case]
 
-    results = [grade_case(c, report_text) for c in cases]
+    # Several reports of one fixture measure consistency: a review that finds
+    # the defect in two runs out of three is not a review that finds it.
+    results = [
+        {**grade_case(c, report_path.read_text(encoding="utf-8")), "report": str(report_path)}
+        for c in cases for report_path in report_paths
+    ]
 
     if args.format == "json":
         print(json.dumps(results, indent=2))
