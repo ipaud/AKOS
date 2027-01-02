@@ -14,7 +14,12 @@ Each case is a small fixture — real code shapes, copied from repositories that
 ```bash
 akos eval --report path/to/review.md --case optional-auth
 akos eval --report path/to/review.md --case optional-auth --format json
+akos eval --report run1.md --report run2.md --report run3.md --case optional-auth
 ```
+
+Repeat `--report` to grade several reviews of the same fixture. The case passes only if
+every report does: a review that finds the defect in two runs out of three has not been
+shown to find it. Each result names its report.
 
 `--case` is **required**, not a filter. A report can only be graded against
 the case whose fixture it actually reviewed. Grading it against the others

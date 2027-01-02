@@ -33,7 +33,7 @@ What "found something" means per command:
 - `akos freshness --fail-on BAND` — `2` if any pack is at `BAND` or worse. Without `--fail-on`, always `0` (it's a report, not a gate, by default).
 - `akos check-config [dir]` — `2` if the project's `.akos/config.md` has a disallowed value: a profile that is not one of the six, a `personal_profile` with path separators, a pack reference that escapes `packs/`, a `Deployed` value that is not exactly `yes`/`no` (or a duplicated `Deployed`), a non-empty repo-side `Profile overrides` section (the check both SKILL.md files gate on), or a `Packs to always load` entry that resolves to a `status: draft`/`deprecated` pack (advisory — draft content is readable, just not promised-stable; there is no config field that can override this); `1` on a setup error; `0` when the config is clean **or** absent (no config is not a failure). A `0` validates *form*, not trust — it does not make the repository config authoritative.
 - `akos routing-check` — `2` if a `status: stable` pack is missing from (or a `status: draft` pack appears in) the Stable routing catalog in `skills/akos/SKILL.md`, a draft pack is missing from the Experimental section, or a `status: stable` agent/workflow depends on a draft pack; `1` if `skills/akos/SKILL.md` itself can't be found; `0` when routing is clean.
-- `akos eval --report PATH` — `2` if the graded report fails an eval case; `1` on usage/setup error (missing `--report`/`--case`, unreadable file); `0` when it passes.
+- `akos eval --report PATH` (repeatable) — `2` if any graded report fails the eval case; `1` on usage/setup error (missing `--report`/`--case`, unreadable file); `0` when it passes.
 
 ## Stable JSON contracts (v1.12)
 

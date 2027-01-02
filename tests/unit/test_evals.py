@@ -120,6 +120,19 @@ class TestGraderExitCodes(unittest.TestCase):
         self.report.write_text("anything")
         self.assertEqual(grade.main(["--report", str(self.report), "--case", "nope"]), 1)
 
+    def test_one_failing_report_among_several_fails_the_case(self):
+        """Repeating --report grades several reviews of one fixture. A pass
+        has to hold for every one of them, not for most."""
+        good = Path(self._tmp.name) / "good.md"
+        good.write_text(
+            "HIGH — the sanity step ends in `2>/dev/null ||`, so it cannot fail and masks a broken command.")
+        self.assertEqual(grade.main(["--report", str(good), "--case", "masked-ci-step"]), 0)
+        self.report.write_text("nothing of substance")
+        self.assertEqual(grade.main(["--report", str(good), "--report", str(self.report),
+                                     "--case", "masked-ci-step"]), 2)
+        self.assertEqual(grade.main(["--report", str(good), "--report", str(good),
+                                     "--case", "masked-ci-step"]), 0)
+
     def test_failing_report_exits_2(self):
         self.report.write_text("nothing of substance")
         self.assertEqual(grade.main(["--report", str(self.report), "--case", "optional-auth"]), 2)

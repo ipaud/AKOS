@@ -29,6 +29,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **`akos-review` runs the project's own checks** (build, type check, lint, tests) before the
   testing and release lenses, and hands them one status per check. A lens may say tests pass only
   for a check that ran and passed; what was not run is named in Coverage.
+- **`akos eval` accepts `--report` more than once** and passes a case only if every report of
+  it passes, so a review's consistency across runs can be measured.
 - **New logo.** `docs/assets/akos-logo.png` and `akos-icon.png` now draw AKOS on a board of 64
   squares, one per knowledge pack, coloured by family.
 - **README screenshots** show the redesigned site, in English, with all 14 reviewer agents.
