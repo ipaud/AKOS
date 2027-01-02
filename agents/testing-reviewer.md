@@ -24,6 +24,10 @@ Reviews test coverage and quality: pyramid balance, TDD discipline, E2E reliabil
 
 Pyramid shape (unit-heavy, not inverted); new logic has unit tests; integration at real boundaries; E2E scoped to critical journeys; flaky tests fixed not retried; TDD evidence (behavior-focused, not implementation-detail); QA four-state sweep + boundary values + regression checks.
 
+## What was run
+
+You hold `Read, Grep, Glob` and cannot run anything. The orchestrator runs the project's own checks before dispatching you (`skills/akos-review/SKILL.md` step 3) and hands you one status per check: `ran: pass`, `ran: fail` or `not run`. Say that tests pass only for a check marked `ran: pass`; for the rest, judge the tests by reading them and say they were not run. A failing or vacuous check is a finding.
+
 ## Severity levels
 
 - **CRITICAL** — no tests at all on core business logic in a Production-profile project.

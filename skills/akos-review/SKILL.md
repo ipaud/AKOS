@@ -307,6 +307,31 @@ Next Iteration** as a detector-coverage gap (not just a finding against the
 project), so it has a chance to become a rule instead of getting absorbed
 into one report and forgotten.
 
+### Run the project's own checks
+
+The detectors read text. Whether the project builds, type-checks and passes its
+tests is a fact only a run can establish, and the lenses hold no Bash. So when
+lens 10 (testing) or lens 12 (release) is in scope, run the checks here.
+
+1. Find the commands the project itself declares: `package.json` scripts, a
+   `Makefile`, `pyproject.toml`, the CI workflow. Run only those, for build,
+   type check, lint and tests. Do not install dependencies, and do not run
+   anything that deploys, migrates or writes outside the project.
+2. Running a project's scripts runs its code. Do it for the user's own project
+   or one they asked you to run; for any other repository, run nothing.
+3. Keep, for each check, the exact command, its exit code and the last lines
+   of output, and give it one status: `ran: pass`, `ran: fail` or
+   `not run: <reason>` (no such script, dependencies missing, needs a
+   service, not safe to run here).
+4. A declared check that cannot fail or checks nothing (`"typecheck": "echo ok"`,
+   a type check whose config includes no files) is a finding in its own right:
+   report it as `ran: pass — vacuous`, never as a pass.
+
+Hand this block to lenses 10 and 12 and list it in Coverage. No lens may write
+"tests pass", "the build is green" or the like unless the block says
+`ran: pass` for that check. A review where nothing was run is still valid; it
+says so, and judges the tests by reading them.
+
 ## 4. Run each lens
 
 Read the agent file. It defines, in order: purpose · when to use · **packs to
