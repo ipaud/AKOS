@@ -1,0 +1,9 @@
+{
+  "name": "akos-guard",
+  "version": "0.1.0",
+  "description": "Runs the AKOS security-floor detectors on each file Claude edits and tells Claude when one fires.",
+  "author": { "name": "Pau Avila", "url": "https://github.com/ipaud" },
+  "homepage": "https://github.com/ipaud/AKOS",
+  "repository": "https://github.com/ipaud/AKOS",
+  "license": "MIT"
+}

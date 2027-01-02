@@ -1,0 +1,13 @@
+{
+  "description": "After Claude edits or writes a file, runs the three AKOS security-floor detectors on that file. A blocking finding is reported back to Claude; nothing is approved, denied or changed.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "\"${AKOS_PYTHON_BIN:-python3}\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard.py\"", "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}

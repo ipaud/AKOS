@@ -201,6 +201,8 @@ AKOS · Production · 🟦🟦🟦🟩 4/64 · backend/postgres, backend/rest, b
 
 In a terminal, `akos board` draws the whole library, and `akos board backend/rest ux/wcag` lights only those packs. To see the board above the prompt in Claude Code, including its VS Code panel, install the optional [`akos-board`](mods/akos-board/README.md) plugin.
 
+The skills advise; the optional [`akos-guard`](mods/akos-guard/README.md) plugin enforces. After each file Claude edits it runs the three security-floor detectors on that file and tells Claude when one fires.
+
 ## Use with specific tools
 
 - **Claude Code** — invoke `akos` or `akos-review`; both also fire automatically when the task matches. `akos install-project` marks the project and sets the profile.
